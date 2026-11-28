@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import {
   ArrowDown, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Code2, ExternalLink,
@@ -11,10 +10,20 @@ const profile = {
   role: "Full-Stack Web Developer",
   specialty: "AI-Assisted SEO, AEO & GEO",
   email: "mdasadullahbarishal20@gmail.com",
+  // WhatsApp নাম্বার (দেশের কোড সহ, + বা স্পেস ছাড়া) — wa.me লিংকের জন্য
+  whatsappNumber: "8801750018068",
+  // পেজে দেখানোর জন্য সুন্দর ফরম্যাট
+  whatsappDisplay: "+880 1750-018068",
+  whatsappUsername: "@bizvely",
   location: "Barishal, Bangladesh",
   portfolio: "asadullah.bizvely.com",
   intro: "I design, build and improve practical web products — from SaaS platforms and healthcare portals to business websites and e-commerce experiences. I work across frontend, backend, databases and deployment, with a strong focus on usability, performance and security fundamentals.",
 };
+
+// ক্লিক করলে সরাসরি WhatsApp চ্যাট খুলবে, আগে থেকে একটি মেসেজ লেখা থাকবে
+const whatsappLink = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
+  "Hi Asadullah, I saw your portfolio and would like to talk."
+)}`;
 
 const projects = [
   {
@@ -126,7 +135,7 @@ export default function Home() {
           <div className="nav-links">
             <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
           </div>
-          <a className="nav-cta" href={`mailto:${profile.email}`}>Let&apos;s talk <ArrowUpRight size={16}/></a>
+          <a className="nav-cta" href={whatsappLink} target="_blank" rel="noreferrer">Let&apos;s talk <ArrowUpRight size={16}/></a>
         </nav>
       </header>
 
@@ -143,7 +152,11 @@ export default function Home() {
               <a className="button primary" href="#projects">Explore my work <ArrowDown size={17}/></a>
               <a className="button secondary" href="/cv.pdf" download><Download size={17}/> Download CV</a>
             </div>
-            <div className="hero-meta"><span><MapPin size={15}/>{profile.location}</span><a href={`mailto:${profile.email}`}><Mail size={15}/>{profile.email}</a></div>
+            <div className="hero-meta">
+              <span><MapPin size={15}/>{profile.location}</span>
+              <a href={`mailto:${profile.email}`}><Mail size={15}/>{profile.email}</a>
+              <a href={whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={15}/>WhatsApp: {profile.whatsappDisplay} ({profile.whatsappUsername})</a>
+            </div>
           </div>
           <div className="hero-visual">
             <div className="portrait-frame"><Image src="/profile.jpg" alt="Md Asadullah" width={420} height={420} priority className="portrait"/></div>
@@ -227,7 +240,7 @@ export default function Home() {
 
       <footer className="contact-section" id="contact">
         <div className="contact-glow"/>
-        <div className="contact-inner"><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let&apos;s build something<br/><span>useful together.</span></h2><p>For full-stack development opportunities, collaborations or project enquiries, feel free to get in touch.</p><div className="contact-actions"><a className="button primary" href={`mailto:${profile.email}`}><Mail size={17}/> Email me</a><a className="button secondary" href="https://github.com/Bizvely" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div><div className="footer-meta"><span>© {new Date().getFullYear()} Md Asadullah</span><a href="https://asadullah.bizvely.com">asadullah.bizvely.com <ExternalLink size={13}/></a></div></div>
+        <div className="contact-inner"><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let&apos;s build something<br/><span>useful together.</span></h2><p>For full-stack development opportunities, collaborations or project enquiries, feel free to get in touch.</p><div className="contact-actions"><a className="button primary" href={`mailto:${profile.email}`}><Mail size={17}/> Email me</a><a className="button secondary" href={whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={17}/> WhatsApp</a><a className="button secondary" href="https://github.com/Bizvely" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div><div className="footer-meta"><span>© {new Date().getFullYear()} Md Asadullah</span><a href="https://asadullah.bizvely.com">asadullah.bizvely.com <ExternalLink size={13}/></a></div></div>
       </footer>
     </main>
   );
