@@ -131,7 +131,23 @@ export default function Home() {
     <main>
       <header className="site-header">
         <nav className="nav-wrap">
-          <a className="brand" href="#home"><span className="brand-mark">A<span>.</span></span><span>Md Asadullah</span></a>
+          <a className="brand" href="#home">
+            {/* হেডারের লোগো: "A." অক্ষরের বদলে এখন আপনার ছবি */}
+            <span
+              className="brand-mark"
+              style={{ borderRadius: "50%", background: "transparent", overflow: "hidden" }}
+            >
+              <Image
+                src="/icon.png"
+                alt="Md Asadullah"
+                width={34}
+                height={34}
+                priority
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </span>
+            <span>Md Asadullah</span>
+          </a>
           <div className="nav-links">
             <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
           </div>
