@@ -1,8 +1,12 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
+import TechChip from "../components/TechChip";
+import type { TechIconKey } from "../components/TechChip";
+import ContactForm from "../components/ContactForm";
 import {
   ArrowDown, ArrowUpRight, BadgeCheck, BriefcaseBusiness, Code2, ExternalLink,
   Github, Globe2, HeartPulse, Mail, MapPin, MessageCircle, ShieldCheck,
-  Sparkles, Wrench, GraduationCap, Database, Layers3, Menu, Download
+  Sparkles, Wrench, GraduationCap, Database, Layers3, Menu, Download, Phone, Clock3
 } from "lucide-react";
 
 const profile = {
@@ -17,6 +21,9 @@ const profile = {
   whatsappUsername: "@bizvely",
   location: "Barishal, Bangladesh",
   portfolio: "asadullah.bizvely.com",
+  // Contact সেকশনের তথ্য: নিজের সময় অনুযায়ী বদলাতে পারেন
+  workingHours: "Sat–Thu · 10:00 AM – 8:00 PM",
+  responseTime: "Replies within 1 business day",
   intro: "I design, build and improve practical web products — from SaaS platforms and healthcare portals to business websites and e-commerce experiences. I work across frontend, backend, databases and deployment, with a strong focus on usability, performance and security fundamentals.",
 };
 
@@ -24,6 +31,26 @@ const profile = {
 const whatsappLink = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
   "Hi Asadullah, I saw your portfolio and would like to talk."
 )}`;
+
+// Contact ফর্মের সার্ভিস ও বাজেটের অপশন: এখানে বদলালেই ফর্মে বদলে যাবে
+const serviceOptions = [
+  "Business website",
+  "E-commerce store",
+  "SaaS or web app",
+  "Healthcare or service portal",
+  "Fix or improve an existing site",
+  "SEO, AEO & GEO",
+  "Something else",
+];
+
+const budgetOptions = [
+  "Under ৳10,000",
+  "৳10,000 – ৳30,000",
+  "৳30,000 – ৳75,000",
+  "৳75,000 – ৳150,000",
+  "৳150,000+",
+  "Not sure yet",
+];
 
 // প্রজেক্টের ছবি: public ফোল্ডারে WebP ফাইল থাকতে হবে
 const projects = [
@@ -86,11 +113,59 @@ const projects = [
   },
 ];
 
-const skillGroups = [
-  { title: "Frontend", icon: Code2, items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5 & CSS3", "Responsive UI"] },
-  { title: "Backend & APIs", icon: Layers3, items: ["Node.js", "Express.js", "REST APIs", "JWT authentication", "HTTP-only cookies", "Zod validation", "Rate limiting"] },
-  { title: "Database & Security", icon: ShieldCheck, items: ["Supabase", "PostgreSQL", "RLS", "MongoDB", "Mongoose", "bcrypt", "API security fundamentals"] },
-  { title: "Cloud & Workflow", icon: Database, items: ["Docker", "Cloudflare", "Vercel", "Render", "MongoDB Atlas", "Cloudinary", "GitHub", "Claude & Gemini"] },
+// slugs = লোগোর নাম (cdn.simpleicons.org), icon = লোগো না থাকলে বা লোড না হলে যে আইকন দেখাবে
+type Skill = { name: string; slugs?: string[]; icon?: TechIconKey };
+
+const skillGroups: { title: string; icon: typeof Code2; accent: string; items: Skill[] }[] = [
+  {
+    title: "Frontend", icon: Code2, accent: "#2563eb",
+    items: [
+      { name: "React", slugs: ["react"] },
+      { name: "Next.js", slugs: ["nextdotjs"] },
+      { name: "TypeScript", slugs: ["typescript"] },
+      { name: "JavaScript", slugs: ["javascript"] },
+      { name: "Tailwind CSS", slugs: ["tailwindcss"] },
+      { name: "HTML5 & CSS3", slugs: ["html5", "css3"] },
+      { name: "Responsive UI", icon: "mobile" },
+    ],
+  },
+  {
+    title: "Backend & APIs", icon: Layers3, accent: "#7c3aed",
+    items: [
+      { name: "Node.js", slugs: ["nodedotjs"] },
+      { name: "Express.js", slugs: ["express"] },
+      { name: "REST APIs", icon: "network" },
+      { name: "JWT authentication", slugs: ["jsonwebtokens"] },
+      { name: "HTTP-only cookies", icon: "cookie" },
+      { name: "Zod validation", slugs: ["zod"] },
+      { name: "Rate limiting", icon: "gauge" },
+    ],
+  },
+  {
+    title: "Database & Security", icon: ShieldCheck, accent: "#059669",
+    items: [
+      { name: "Supabase", slugs: ["supabase"] },
+      { name: "PostgreSQL", slugs: ["postgresql"] },
+      { name: "RLS", icon: "lock" },
+      { name: "MongoDB", slugs: ["mongodb"] },
+      { name: "Mongoose", slugs: ["mongoose"] },
+      { name: "bcrypt", icon: "key" },
+      { name: "API security fundamentals", icon: "shield" },
+    ],
+  },
+  {
+    title: "Cloud & Workflow", icon: Database, accent: "#ea580c",
+    items: [
+      { name: "Docker", slugs: ["docker"] },
+      { name: "Cloudflare", slugs: ["cloudflare"] },
+      { name: "Vercel", slugs: ["vercel"] },
+      { name: "Render", slugs: ["render"] },
+      { name: "MongoDB Atlas", slugs: ["mongodb"] },
+      { name: "Cloudinary", slugs: ["cloudinary"] },
+      { name: "GitHub", slugs: ["github"] },
+      { name: "Claude & Gemini", slugs: ["claude", "googlegemini"], icon: "sparkles" },
+    ],
+  },
 ];
 
 // badge: শুধু CV-তে যেগুলোর তারিখ আছে সেগুলোতে তারিখ; নিজের প্রজেক্ট/এজেন্সিতে তারিখ নেই
@@ -194,8 +269,6 @@ export default function Home() {
           </div>
           <div className="hero-visual">
             <div className="portrait-frame"><Image src="/hero-headshot.webp" alt="Md Asadullah, full-stack web developer" width={1200} height={1400} priority className="portrait"/></div>
-            <div className="floating-card card-code"><Code2 size={18}/><span>Full-stack</span><b>Frontend + Backend</b></div>
-            <div className="floating-card card-launch"><Sparkles size={18}/><span>Product builder</span><b>Idea → Live product</b></div>
             <div className="hero-stamp">BUILD<br/>· SHIP ·<br/>IMPROVE</div>
           </div>
         </div>
@@ -298,12 +371,54 @@ export default function Home() {
 
       <section className="section skills-section" id="skills">
         <SectionHeading kicker="Tools of the trade" title="Technologies I work with." text="A practical toolkit across frontend, backend, data, security and deployment."/>
-        <div className="skills-grid">{skillGroups.map(group=><article className="skill-card" key={group.title}><div className="skill-title"><group.icon size={20}/><h3>{group.title}</h3></div><div className="tags">{group.items.map(item=><span key={item}>{item}</span>)}</div></article>)}</div>
+        <div className="skills-grid">
+          {skillGroups.map(group => (
+            <article className="skill-card" key={group.title} style={{ "--accent": group.accent } as CSSProperties}>
+              <div className="skill-title"><span className="skill-icon"><group.icon size={20}/></span><h3>{group.title}</h3></div>
+              <div className="tech-list">
+                {group.items.map(item => <TechChip key={item.name} name={item.name} slugs={item.slugs} icon={item.icon}/>)}
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="education-band">
         <div><GraduationCap size={24}/><span><b>Education</b><small>HSC · Bangladesh Open University · 2026</small></span></div>
         <div><Globe2 size={24}/><span><b>Languages</b><small>Bengali · Native &nbsp;|&nbsp; English · Professional working proficiency</small></span></div>
+      </section>
+
+      <section className="section start-section" id="start-project">
+        <SectionHeading kicker="Start a project" title="Tell me what you want to build." text="The more useful context you share, the more useful my first reply will be. Fields marked * are required."/>
+        <div className="start-grid">
+          <div className="start-form-card">
+            <ContactForm whatsappNumber={profile.whatsappNumber} services={serviceOptions} budgets={budgetOptions}/>
+          </div>
+          <aside className="start-side">
+            <div className="info-card">
+              <div className="info-head"><span className="info-icon"><MapPin size={18}/></span><b>Based in</b></div>
+              <h3>{profile.location}</h3>
+              <p>Working with clients across Bangladesh and worldwide. For project enquiries, the brief form is the best place to start. For a quick question, email or WhatsApp works too.</p>
+            </div>
+            <div className="info-card">
+              <div className="info-head"><span className="info-icon"><Clock3 size={18}/></span><b>Working hours</b></div>
+              <ul className="info-list">
+                <li><Clock3 size={16}/><span><b>Working hours</b><small>{profile.workingHours}</small></span></li>
+                <li><MessageCircle size={16}/><span><b>Response time</b><small>{profile.responseTime}</small></span></li>
+                <li><Mail size={16}/><span><b>Email</b><small>{profile.email}</small></span></li>
+              </ul>
+            </div>
+            <div className="quick-card">
+              <Phone size={22}/>
+              <h3>Need a quick answer?</h3>
+              <p>For a short question or an urgent project, WhatsApp is usually the fastest way to reach me.</p>
+              <div className="quick-actions">
+                <a href={whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp</a>
+                <a href={`tel:+${profile.whatsappNumber}`}><Phone size={16}/> Call</a>
+              </div>
+            </div>
+          </aside>
+        </div>
       </section>
 
       <footer className="contact-section" id="contact">
