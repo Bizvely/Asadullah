@@ -150,18 +150,18 @@ export default function Home() {
       <header className="site-header">
         <nav className="nav-wrap">
           <a className="brand" href="#home">
-            {/* হেডারের লোগো: "A." অক্ষরের বদলে এখন আপনার ছবি */}
+            {/* হেডারের লোগো: নতুন headshot থেকে কাটা গোল ছবি, চারপাশে হালকা gradient রিং */}
             <span
               className="brand-mark"
-              style={{ borderRadius: "50%", background: "transparent", overflow: "hidden" }}
+              style={{ borderRadius: "50%", overflow: "hidden", padding: 2 }}
             >
               <Image
-                src="/icon.png"
+                src="/nav-avatar.webp"
                 alt="Md Asadullah"
                 width={34}
                 height={34}
                 priority
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
               />
             </span>
             <span>Md Asadullah</span>
@@ -193,7 +193,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-visual">
-            <div className="portrait-frame"><Image src="/profile.jpg" alt="Md Asadullah" width={420} height={420} priority className="portrait"/></div>
+            <div className="portrait-frame"><Image src="/hero-headshot.webp" alt="Md Asadullah, full-stack web developer" width={1200} height={1400} priority className="portrait"/></div>
             <div className="floating-card card-code"><Code2 size={18}/><span>Full-stack</span><b>Frontend + Backend</b></div>
             <div className="floating-card card-launch"><Sparkles size={18}/><span>Product builder</span><b>Idea → Live product</b></div>
             <div className="hero-stamp">BUILD<br/>· SHIP ·<br/>IMPROVE</div>
@@ -212,10 +212,15 @@ export default function Home() {
 
       <section className="section about-section" id="about">
         <SectionHeading kicker="A little about me" title="From idea to a working product." text="I enjoy solving practical problems with clean interfaces, reliable backend logic and thoughtful product details."/>
-        <div className="about-grid">
-          <article className="about-feature"><div className="feature-icon"><BriefcaseBusiness/></div><h3>I build end-to-end</h3><p>From responsive frontend interfaces to APIs, database integration, authentication and deployment.</p></article>
-          <article className="about-feature"><div className="feature-icon"><HeartPulse/></div><h3>I work on real use cases</h3><p>Business tools, healthcare services, caregiver recruitment, training platforms and marketplaces.</p></article>
-          <article className="about-feature"><div className="feature-icon"><ShieldCheck/></div><h3>I value the fundamentals</h3><p>Input validation, access control, secure cookies, database rules, performance and usability.</p></article>
+        <div className="about-layout">
+          <div className="about-photo">
+            <Image src="/about-workspace.webp" alt="Md Asadullah working on a laptop" width={1000} height={1250} sizes="(max-width: 900px) 100vw, 380px"/>
+          </div>
+          <div className="about-grid">
+            <article className="about-feature"><div className="feature-icon"><BriefcaseBusiness/></div><h3>I build end-to-end</h3><p>From responsive frontend interfaces to APIs, database integration, authentication and deployment.</p></article>
+            <article className="about-feature"><div className="feature-icon"><HeartPulse/></div><h3>I work on real use cases</h3><p>Business tools, healthcare services, caregiver recruitment, training platforms and marketplaces.</p></article>
+            <article className="about-feature"><div className="feature-icon"><ShieldCheck/></div><h3>I value the fundamentals</h3><p>Input validation, access control, secure cookies, database rules, performance and usability.</p></article>
+          </div>
         </div>
       </section>
 
