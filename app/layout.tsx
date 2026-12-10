@@ -13,6 +13,8 @@ import "../styles/skills.css";
 import "../styles/education.css";
 import "../styles/start-project.css";
 import "../styles/footer.css";
+// হোভার ও মোশন এফেক্ট: সবার শেষে থাকতে হবে
+import "../styles/effects.css";
 
 const title = "Md Asadullah | Full-Stack Web Developer";
 
