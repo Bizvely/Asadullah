@@ -1,0 +1,60 @@
+// প্রজেক্টের ছবি: public ফোল্ডারে WebP ফাইল থাকতে হবে
+export const projects = [
+  {
+    name: "HomeCare Job BD",
+    category: "Healthcare jobs & blood support",
+    description: "A healthcare-sector job portal connecting caregivers and nurses with hiring agencies.",
+    stack: ["React", "Supabase", "Vercel"],
+    url: "https://homecarejobbd.com",
+    image: "/homecare-job-bd.webp",
+    highlights: [
+      "Agencies can publish job posts; applicants can apply and use application-viewing workflows",
+      "Agency identity-document submission supports a verification badge workflow",
+      "Blood donation and blood request posts, with reporting, reviews and messaging",
+    ],
+  },
+  {
+    name: "Doctor Tracker",
+    category: "Full-stack admin portal",
+    description: "A secure doctor and patient management portal with a separate Next.js frontend and Express REST API.",
+    stack: ["Next.js", "TypeScript", "Express", "MongoDB", "Docker"],
+    url: "https://doctortracker.bizvely.com",
+    image: "/doctor-tracker.webp",
+    highlights: [
+      "JWT authentication with HTTP-only cookies, bcrypt password hashing, Zod validation and rate limiting",
+      "Indexed search, server-side pagination, multi-filter queries and aggregation-based dashboard charts",
+      "Frontend on Cloudflare Pages, backend on Render with MongoDB Atlas",
+    ],
+    repos: [
+      ["Frontend code", "https://github.com/Bizvely/doctor-tracker-frontend"],
+      ["Backend code", "https://github.com/Bizvely/doctor-tracker-backend"],
+    ],
+  },
+  {
+    name: "Expert Care Academy",
+    category: "Medical & caregiver training",
+    description: "Website for a medical training institution offering caregiver training, including NSDA Levels 2, 3 and 4. The institution also connects caregiver and nursing workers with work opportunities.",
+    stack: ["Web Development", "Healthcare", "Training"],
+    url: "https://expertcareacademy.com",
+    image: "/expert-care-academy.webp",
+    highlights: ["Caregiver training", "NSDA Levels 2, 3 & 4", "Work opportunities"],
+  },
+  {
+    name: "Better Life Home Care Service",
+    category: "Medical service agency",
+    description: "A website for a medical and home-care service agency, presenting its services and helping visitors explore healthcare support options.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+    url: "https://betterlifehomecareservice.com",
+    image: "/better-life-home-care.webp",
+    highlights: ["Home-care services", "Healthcare information", "Responsive website"],
+  },
+  {
+    name: "Nowshin Fashion House",
+    category: "E-commerce platform",
+    description: "An online fashion store with product browsing and business-focused shopping workflows.",
+    stack: ["React", "TypeScript", "Cloudflare", "Cloudinary"],
+    url: "https://nowshinfashionhouse.com",
+    image: "/nowshin-fashion-house.webp",
+    highlights: ["Product catalogue", "Online shopping", "Responsive storefront"],
+  },
+];
