@@ -1,7 +1,18 @@
-
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+// সেকশন অনুযায়ী CSS: এই ক্রমটা বদলাবেন না (আগের CSS-এর ক্রমই রাখা হয়েছে)
+import "../styles/header.css";
+import "../styles/hero.css";
+import "../styles/proof-strip.css";
+import "../styles/common.css";
+import "../styles/about.css";
+import "../styles/projects.css";
+import "../styles/experience.css";
+import "../styles/skills.css";
+import "../styles/education.css";
+import "../styles/start-project.css";
+import "../styles/footer.css";
 
 const title = "Md Asadullah | Full-Stack Web Developer";
 
