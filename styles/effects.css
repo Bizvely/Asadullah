@@ -1,0 +1,357 @@
+/* হোভার ও মোশন এফেক্ট (সব কার্ড, বাটন ও লিংকের অ্যানিমেশন এক জায়গায়)
+   বদলাতে চাইলে শুধু এই ফাইল খুলুন। অ্যানিমেশন বন্ধ করতে চাইলে নিচের "২. হোভার" অংশ মুছে দিন। */
+
+/* ========== ১. বিশ্রাম অবস্থা: transition ও গ্রেডিয়েন্ট সেট করা (দেখতে আগের মতোই) ========== */
+/* ব্যাকগ্রাউন্ড গ্রেডিয়েন্ট বড় করে রাখা হয়েছে, হোভারে সেটা সরে গিয়ে রঙ বদলায় */
+
+.proof-strip > div {
+  background: linear-gradient(150deg,#fff 0%,#fff 45%,#eceeff 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease, background-position .6s ease;
+}
+
+.proof-strip strong {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1);
+}
+
+.about-feature {
+  background: linear-gradient(150deg,#fff 0%,#fbfbff 45%,#ece7ff 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease, background-position .6s ease;
+}
+
+.feature-icon,
+.info-icon,
+.timeline-dot,
+.skill-icon {
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), background-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+.featured-project {
+  background: linear-gradient(120deg,#f8f7ff 0%,#fff 45%,#efeaff 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .4s cubic-bezier(.22,.8,.3,1), box-shadow .4s ease, border-color .4s ease, background-position .7s ease;
+}
+
+.tags span {
+  transition: transform .25s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.text-link svg {
+  transition: transform .25s ease;
+}
+
+.timeline-content {
+  background: linear-gradient(150deg,#fff 0%,#fff 45%,#f1eeff 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease, background-position .6s ease;
+}
+
+.timeline-top > span {
+  transition: background-color .3s ease, color .3s ease;
+}
+
+.skill-card {
+  background: linear-gradient(160deg,#f6f8ff 0%,#fff 55%);
+  background: linear-gradient(160deg,color-mix(in srgb,var(--accent) 8%,#fff) 0%,#fff 25%,#fff 45%,color-mix(in srgb,var(--accent) 18%,#fff) 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease, background-position .7s ease;
+}
+
+.skill-card::before {
+  transition: left .4s ease, right .4s ease, height .3s ease, border-radius .3s ease;
+}
+
+.education-band > div svg {
+  transition: transform .3s cubic-bezier(.22,.8,.3,1);
+}
+
+.info-card {
+  background: linear-gradient(150deg,#fff 0%,#fff 45%,#f1eeff 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease, background-position .6s ease;
+}
+
+.info-list li {
+  transition: transform .25s ease;
+}
+
+.quick-card {
+  background: linear-gradient(135deg,#2865ef 0%,#6944f4 45%,#9a3fe6 100%);
+  background-size: 220% 220%;
+  background-position: 0 0;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, background-position .7s ease;
+}
+
+.quick-card > svg {
+  transform-origin: 50% 50%;
+}
+
+.start-form-card {
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,#2563eb,#7547f5);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .3s ease;
+}
+
+.nav-cta {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.nav-cta svg,
+.button svg {
+  transition: transform .25s ease;
+}
+
+.hero-stamp {
+  transition: transform .45s cubic-bezier(.22,.8,.3,1);
+}
+
+.portrait-frame {
+  transition: transform .5s cubic-bezier(.22,.8,.3,1), box-shadow .5s ease;
+}
+
+/* ========== ২. হোভার: শুধু মাউসওয়ালা ডিভাইসে (মোবাইলে আটকে থাকবে না) ========== */
+@media (hover: hover) and (pointer: fine) {
+
+  /* ৪টি প্রুফ কার্ড (40+, 98, 100, 100) */
+  .proof-strip > div:hover {
+    transform: translateY(-5px);
+    border-color: #c8cffa;
+    box-shadow: 0 16px 34px #3344a222;
+    background-position: 100% 100%;
+  }
+
+  .proof-strip > div:hover strong {
+    transform: scale(1.08);
+  }
+
+  /* About: ৩টি ফিচার কার্ড */
+  .about-feature:hover {
+    transform: translateY(-5px);
+    border-color: #cfc6fb;
+    box-shadow: 0 18px 38px #5b48d426;
+    background-position: 100% 100%;
+  }
+
+  .about-feature:hover .feature-icon {
+    background-color: #6449ed;
+    color: #fff;
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 8px 18px #6449ed40;
+  }
+
+  /* Projects: বড় প্রজেক্ট কার্ড */
+  .featured-project:hover {
+    transform: translateY(-4px);
+    border-color: #c9ccf7;
+    box-shadow: 0 26px 60px #3344a224;
+    background-position: 100% 100%;
+  }
+
+  .featured-project:hover .featured-image img {
+    transform: scale(1.06);
+  }
+
+  .tags span:hover {
+    transform: translateY(-2px);
+    background-color: #ece9ff;
+    border-color: #cfc6fb;
+    color: #5a45e0;
+  }
+
+  .text-link:hover svg {
+    transform: translate(3px,-3px);
+  }
+
+  /* Experience: টাইমলাইন কার্ড */
+  .timeline-item:hover .timeline-content {
+    transform: translateX(8px);
+    border-color: #cfc6fb;
+    box-shadow: 0 14px 32px #5b48d41f;
+    background-position: 100% 100%;
+  }
+
+  .timeline-item:hover .timeline-dot {
+    background-color: #6549eb;
+    color: #fff;
+    transform: scale(1.14);
+    box-shadow: 0 8px 18px #6549eb44;
+  }
+
+  .timeline-item:hover .timeline-top > span {
+    background-color: #ece9ff;
+    color: #5a45e0;
+  }
+
+  /* Skills: ৪টি বড় কার্ড (প্রতিটির নিজস্ব রঙে) */
+  .skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 22px 46px #24345b1c;
+    background-position: 100% 100%;
+  }
+
+  .skill-card:hover::before {
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 0;
+  }
+
+  .skill-card:hover .skill-icon {
+    background: var(--accent);
+    color: #fff;
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 8px 18px #24345b2e;
+  }
+
+  /* Education ও Languages */
+  .education-band > div:hover svg {
+    transform: scale(1.18) rotate(-6deg);
+  }
+
+  /* Contact ফর্ম কার্ড */
+  .start-form-card:hover {
+    border-color: #d5d8fb;
+    box-shadow: 0 24px 55px #24345b1a;
+  }
+
+  /* ডানের তথ্য কার্ড */
+  .info-card:hover {
+    transform: translateY(-4px);
+    border-color: #cfc6fb;
+    box-shadow: 0 18px 38px #5b48d424;
+    background-position: 100% 100%;
+  }
+
+  .info-card:hover .info-icon {
+    background-color: #6449ed;
+    color: #fff;
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .info-list li:hover {
+    transform: translateX(5px);
+  }
+
+  /* "Need a quick answer?" নীল কার্ড */
+  .quick-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 55px #5145df55;
+    background-position: 100% 100%;
+  }
+
+  .quick-card:hover > svg {
+    animation: phone-ring .7s ease;
+  }
+
+  .quick-actions a:first-child:hover {
+    background: #f1f2ff;
+  }
+
+  .quick-actions a:not(:first-child):hover {
+    background: #ffffff26;
+    border-color: #ffffffaa;
+  }
+
+  /* হেডার */
+  .nav-links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px #4f46e545;
+  }
+
+  .nav-cta:hover svg {
+    transform: translate(2px,-2px);
+  }
+
+  /* বাটন (সব জায়গার) */
+  .button.primary:hover {
+    box-shadow: 0 16px 32px #5145df55;
+    filter: brightness(1.06);
+  }
+
+  .button.secondary:hover {
+    border-color: #bcc5f5;
+    background: #f8f9ff;
+    color: #4338ca;
+    box-shadow: 0 10px 22px #1b2c4b14;
+  }
+
+  .contact-section .button.secondary:hover {
+    background: #ffffff26;
+    border-color: #ffffff77;
+    color: #fff;
+  }
+
+  .button:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* হিরো */
+  .hero-stamp:hover {
+    transform: rotate(0deg) scale(1.1);
+  }
+
+  .portrait-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 36px 75px #4258b538;
+  }
+
+  .hero-meta a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ফুটার */
+  .footer-meta a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ========== ৩. কীবোর্ড ফোকাস (Tab চাপলে লিংক/বাটন স্পষ্ট দেখাবে) ========== */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #6c5ce7aa;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ========== ৪. কীফ্রেম ========== */
+@keyframes phone-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(6deg); }
+}
