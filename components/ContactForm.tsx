@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, Briefcase, CheckCircle2, Mail, MessageSquareText, Phone, Send, User, Wallet } from "lucide-react";
 
 type ContactFormProps = {
   // দেশের কোড সহ, + বা স্পেস ছাড়া (যেমন 8801750018068)
@@ -136,108 +136,126 @@ export default function ContactForm({ whatsappNumber, services, budgets }: Conta
       <div className="form-grid">
         <div className="field">
           <label htmlFor="name">Your name *</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder="e.g. Nusrat Jahan"
-            maxLength={80}
-            value={values.name}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={describedBy("name")}
-          />
+          <div className="input-wrap tone-violet">
+            <span className="input-icon" aria-hidden="true"><User size={17} /></span>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              placeholder="e.g. Nusrat Jahan"
+              maxLength={80}
+              value={values.name}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={describedBy("name")}
+            />
+          </div>
           {renderError("name")}
         </div>
 
         <div className="field">
           <label htmlFor="phone">Phone / WhatsApp *</label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="e.g. 01712345678"
-            maxLength={20}
-            value={values.phone}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={describedBy("phone")}
-          />
+          <div className="input-wrap tone-green">
+            <span className="input-icon" aria-hidden="true"><Phone size={17} /></span>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+8801XXXXXXXXX"
+              maxLength={20}
+              value={values.phone}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={describedBy("phone")}
+            />
+          </div>
           {renderError("phone")}
         </div>
 
         <div className="field field-wide">
           <label htmlFor="email">Email address *</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@company.com"
-            maxLength={120}
-            value={values.email}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={describedBy("email")}
-          />
+          <div className="input-wrap tone-blue">
+            <span className="input-icon" aria-hidden="true"><Mail size={17} /></span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+              maxLength={120}
+              value={values.email}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={describedBy("email")}
+            />
+          </div>
           {renderError("email")}
         </div>
 
         <div className="field">
           <label htmlFor="service">Service needed *</label>
-          <select
-            id="service"
-            name="service"
-            value={values.service}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={describedBy("service")}
-          >
-            <option value="">Select a service</option>
-            {services.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+          <div className="input-wrap tone-orange">
+            <span className="input-icon" aria-hidden="true"><Briefcase size={17} /></span>
+            <select
+              id="service"
+              name="service"
+              value={values.service}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.service)}
+              aria-describedby={describedBy("service")}
+            >
+              <option value="">Select a service</option>
+              {services.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
           {renderError("service")}
         </div>
 
         <div className="field">
           <label htmlFor="budget">Budget range (BDT) *</label>
-          <select
-            id="budget"
-            name="budget"
-            value={values.budget}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.budget)}
-            aria-describedby={describedBy("budget")}
-          >
-            <option value="">Select a range</option>
-            {budgets.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+          <div className="input-wrap tone-teal">
+            <span className="input-icon" aria-hidden="true"><Wallet size={17} /></span>
+            <select
+              id="budget"
+              name="budget"
+              value={values.budget}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.budget)}
+              aria-describedby={describedBy("budget")}
+            >
+              <option value="">Select a range</option>
+              {budgets.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
           {renderError("budget")}
         </div>
 
         <div className="field field-wide">
           <label htmlFor="details">Project details *</label>
-          <textarea
-            id="details"
-            name="details"
-            rows={5}
-            placeholder="What are you building, who is it for, and what does success look like? Include your ideal timeline if you have one."
-            maxLength={1200}
-            value={values.details}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.details)}
-            aria-describedby={describedBy("details")}
-          />
+          <div className="input-wrap tone-pink is-area">
+            <span className="input-icon" aria-hidden="true"><MessageSquareText size={17} /></span>
+            <textarea
+              id="details"
+              name="details"
+              rows={5}
+              placeholder="What are you building, who is it for, and what does success look like? Include your ideal timeline if you have one."
+              maxLength={1200}
+              value={values.details}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.details)}
+              aria-describedby={describedBy("details")}
+            />
+          </div>
           {renderError("details")}
         </div>
       </div>
