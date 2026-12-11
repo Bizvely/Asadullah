@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import CursorBubbles from "../components/CursorBubbles";
 // সেকশন অনুযায়ী CSS: এই ক্রমটা বদলাবেন না (আগের CSS-এর ক্রমই রাখা হয়েছে)
 import "../styles/header.css";
 import "../styles/hero.css";
@@ -12,9 +13,11 @@ import "../styles/experience.css";
 import "../styles/skills.css";
 import "../styles/education.css";
 import "../styles/start-project.css";
+import "../styles/form-fields.css";
 import "../styles/footer.css";
 // হোভার ও মোশন এফেক্ট: সবার শেষে থাকতে হবে
 import "../styles/effects.css";
+import "../styles/cursor-bubbles.css";
 
 const title = "Md Asadullah | Full-Stack Web Developer";
 
@@ -64,7 +67,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* মাউসের সাথে চলা বাবল ইফেক্ট (শুধু মাউসওয়ালা ডিভাইসে চলে) */}
+        <CursorBubbles />
+      </body>
     </html>
   );
 }
