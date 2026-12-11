@@ -1,0 +1,111 @@
+/* Contact ফর্মের রঙিন ফিল্ড (প্রতিটি ফিল্ডের নিজস্ব হালকা রঙ ও আইকন) */
+
+/* ফিল্ডের রঙের সেট: চাইলে এখানকার কোড বদলে রঙ পাল্টাতে পারবেন */
+.tone-violet { --tone:#6d4ff0; --tone-soft:#f7f5ff; --tone-badge:#ebe6ff; --tone-line:#d9d2fb; --tone-ring:#6d4ff026; }
+.tone-green  { --tone:#12a05a; --tone-soft:#f3fbf7; --tone-badge:#dcf5e7; --tone-line:#c5ead4; --tone-ring:#12a05a26; }
+.tone-blue   { --tone:#2563eb; --tone-soft:#f4f8ff; --tone-badge:#e0ebff; --tone-line:#cbdcfb; --tone-ring:#2563eb26; }
+.tone-orange { --tone:#e8680f; --tone-soft:#fff8f3; --tone-badge:#ffe8d4; --tone-line:#f8d8bd; --tone-ring:#e8680f26; }
+.tone-teal   { --tone:#0d9488; --tone-soft:#f2fbfa; --tone-badge:#d8f3ef; --tone-line:#bfe7e2; --tone-ring:#0d948826; }
+.tone-pink   { --tone:#d63384; --tone-soft:#fffafc; --tone-badge:#fde0ee; --tone-line:#f5cbdf; --tone-ring:#d6338426; }
+
+.input-wrap {
+  position: relative;
+  display: block;
+}
+
+/* বাঁ দিকের রঙিন আইকন বক্স */
+.input-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--tone-badge);
+  color: var(--tone);
+  pointer-events: none;
+  z-index: 1;
+  transition: background-color .25s ease, color .25s ease, transform .3s cubic-bezier(.22,.8,.3,1);
+}
+
+.input-wrap.is-area .input-icon {
+  top: 12px;
+  transform: none;
+}
+
+/* ফিল্ডের নিজের চেহারা: হালকা রঙিন ব্যাকগ্রাউন্ড ও বর্ডার */
+.field .input-wrap input,
+.field .input-wrap select,
+.field .input-wrap textarea {
+  padding-left: 55px;
+  background: var(--tone-soft);
+  border: 1px solid var(--tone-line);
+  border-radius: 14px;
+  color: var(--ink);
+}
+
+.field .input-wrap select {
+  cursor: pointer;
+}
+
+.field .input-wrap input::placeholder,
+.field .input-wrap textarea::placeholder {
+  color: #8f9ab0;
+}
+
+/* মাউস রাখলে */
+.field .input-wrap:hover input,
+.field .input-wrap:hover select,
+.field .input-wrap:hover textarea {
+  border-color: var(--tone);
+  background: #fff;
+}
+
+/* ক্লিক করে লিখতে শুরু করলে */
+.field .input-wrap input:focus,
+.field .input-wrap select:focus,
+.field .input-wrap textarea:focus {
+  background: #fff;
+  border-color: var(--tone);
+  box-shadow: 0 0 0 4px var(--tone-ring);
+}
+
+.input-wrap:focus-within .input-icon {
+  background: var(--tone);
+  color: #fff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.input-wrap.is-area:focus-within .input-icon {
+  transform: scale(1.06);
+}
+
+/* ভুল তথ্য দিলে লাল */
+.field .input-wrap [aria-invalid="true"] {
+  border-color: #e5484d;
+  background: #fff6f6;
+  box-shadow: 0 0 0 4px #e5484d1a;
+}
+
+/* সবচেয়ে নিচের Project details বক্স বাড়তি উচ্চতা ভরে নেবে */
+.form-grid .field-wide:last-child .input-wrap {
+  flex: 1;
+  display: flex;
+}
+
+.form-grid .field-wide:last-child .input-wrap textarea {
+  flex: 1;
+  height: auto;
+  min-height: 130px;
+  resize: none;
+}
+
+/* মোবাইল */
+@media (max-width: 640px) {
+  .form-grid .field-wide:last-child .input-wrap textarea {
+    resize: vertical;
+  }
+}
