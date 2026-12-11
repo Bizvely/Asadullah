@@ -50,27 +50,62 @@
 
 .nav-links {
   display: flex;
-  gap: 30px;
-  color: #5e6a83;
-  font-size: 13px;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
   font-weight: 700;
 }
 
+/* মেনুর প্রতিটি লিংক এখন প্যাডিংসহ বাটনের মতো */
+.nav-links a {
+  padding: 10px 17px;
+  border-radius: 12px;
+  color: #34405a;
+  transition: background-color .25s ease, color .25s ease;
+}
+
 .nav-links a:hover {
-  color: var(--blue);
+  background: #f0eeff;
+  color: #4338ca;
+}
+
+/* আগের underline এফেক্ট বন্ধ (এখন ব্যাকগ্রাউন্ড রঙ বদলায়) */
+.nav-wrap .nav-links a::after {
+  content: none;
 }
 
 .nav-cta {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 17px;
+  padding: 12px 22px;
   border-radius: 12px;
   background: linear-gradient(100deg,#2563eb,#6746f5);
   color: white;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   box-shadow: 0 8px 20px #4f46e52b;
+}
+
+/* ট্যাবলেট */
+@media (max-width: 900px) {
+  .nav-wrap {
+    padding: 0 18px;
+  }
+
+  .nav-links {
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .nav-links a {
+    padding: 9px 11px;
+  }
+
+  .nav-cta {
+    padding: 11px 16px;
+    font-size: 13px;
+  }
 }
 
 /* মোবাইল */
