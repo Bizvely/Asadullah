@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import CursorNeurons from "../components/CursorNeurons";
+import CursorRipples from "../components/CursorRipples";
 // সেকশন অনুযায়ী CSS: এই ক্রমটা বদলাবেন না (আগের CSS-এর ক্রমই রাখা হয়েছে)
 import "../styles/header.css";
 import "../styles/hero.css";
@@ -69,8 +69,8 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        {/* মাউসের চারপাশে নীল-বেগুনি নিউরন নেটওয়ার্ক (শুধু মাউসওয়ালা ডিভাইসে চলে) */}
-        <CursorNeurons />
+        {/* নীল পানির ফোঁটার ঢেউ: মাউস নাড়ালে, ক্লিক বা টাচ করলে (সর্বোচ্চ ৪টা ঢেউ) */}
+        <CursorRipples />
       </body>
     </html>
   );
