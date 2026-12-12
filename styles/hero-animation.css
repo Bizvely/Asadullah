@@ -117,7 +117,8 @@
   box-shadow: 0 6px 16px #e23b9140;
 }
 
-/* ========== ৬. ছবির চারপাশে ভেসে বেড়ানো স্কিল ট্যাগ ========== */
+/* ========== ৬. ছবির বাইরের দিকে ভেসে থাকা ২টি স্কিল ট্যাগ ========== */
+/* ট্যাগ দুটি ছবির ফ্রেমের বাইরে বসে, তাই মুখ বা শরীর ঢাকা পড়ে না। ছোট স্ক্রিনে লুকানো থাকে। */
 @keyframes hero-float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-11px) rotate(-1.2deg); }
@@ -135,7 +136,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px 8px 8px;
+  padding: 8px 15px 8px 8px;
   border-radius: 14px;
   background: #ffffffee;
   border: 1px solid #e7eaf5;
@@ -155,61 +156,25 @@
   color: #fff;
 }
 
-.chip-a { left: -4%; top: 15%; animation-duration: 6s; }
-.chip-b { right: -3%; top: 42%; animation-duration: 7s; animation-delay: -2s; }
-.chip-c { left: 1%; bottom: 13%; animation-duration: 6.5s; animation-delay: -3.5s; }
-.chip-d { right: 4%; bottom: 2%; animation-duration: 5.5s; animation-delay: -1s; }
+.chip-a { left: -11%; top: 12%; }
+.chip-b { right: -16%; bottom: 20%; animation-duration: 7s; animation-delay: -2.5s; }
 
 .chip-a i { background: linear-gradient(135deg,#2563eb,#4f9bff); }
 .chip-b i { background: linear-gradient(135deg,#12a05a,#3ed48a); }
-.chip-c i { background: linear-gradient(135deg,#7c3aed,#c06bf5); }
-.chip-d i { background: linear-gradient(135deg,#ea6a14,#ffa24a); }
 
-/* ট্যাবলেট */
+/* ট্যাবলেট ও মোবাইল: ট্যাগ পুরো লুকানো, যেন ছবি পুরো দেখা যায় */
 @media (max-width: 900px) {
-  .hero-chip {
-    font-size: 11px;
-    padding: 7px 12px 7px 7px;
+  .hero-chips {
+    display: none;
   }
-
-  .hero-chip i {
-    width: 23px;
-    height: 23px;
-  }
-
-  .chip-a { left: -8%; }
-  .chip-b { right: -6%; }
 }
 
-/* মোবাইল */
+/* মোবাইলে ঘুরন্ত রিং একটু ছোট */
 @media (max-width: 640px) {
   .hero-orbit {
     width: min(300px, 96%);
     margin: calc(min(300px, 96%) / -2) 0 0 calc(min(300px, 96%) / -2);
   }
-
-  .hero-chip {
-    font-size: 10px;
-    padding: 5px 10px 5px 5px;
-    gap: 6px;
-    border-radius: 11px;
-  }
-
-  .hero-chip i {
-    width: 20px;
-    height: 20px;
-    border-radius: 7px;
-  }
-
-  .hero-chip i svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .chip-a { left: 0; top: 12%; }
-  .chip-b { right: 0; top: 40%; }
-  .chip-c { left: 2%; bottom: 8%; }
-  .chip-d { display: none; }
 }
 
 /* ========== ৭. যারা "reduce motion" চালু রেখেছেন তাদের জন্য সব বন্ধ ========== */
