@@ -1,0 +1,228 @@
+/* হিরো সেকশনের লাইভ অ্যানিমেশন (শুধু CSS, কোনো বাড়তি library নেই)
+   নিরাপদ নিয়ম: লেখা বা ছবির opacity বদলানো হয়নি, শুধু নড়াচড়া (transform), তাই PageSpeed/LCP নষ্ট হবে না। */
+
+/* ========== ১. পেজ খুললে লেখাগুলো একটা একটা করে নিচ থেকে উঠে আসে ========== */
+@keyframes hero-rise {
+  from { transform: translateY(18px); }
+  to { transform: translateY(0); }
+}
+
+.hero-copy > * {
+  animation: hero-rise .75s cubic-bezier(.22,.8,.3,1) backwards;
+}
+
+.hero-copy > :nth-child(1) { animation-delay: .05s; }
+.hero-copy > :nth-child(2) { animation-delay: .12s; }
+.hero-copy > :nth-child(3) { animation-delay: .19s; }
+.hero-copy > :nth-child(4) { animation-delay: .26s; }
+.hero-copy > :nth-child(5) { animation-delay: .33s; }
+.hero-copy > :nth-child(6) { animation-delay: .40s; }
+.hero-copy > :nth-child(7) { animation-delay: .47s; }
+
+@keyframes hero-visual-in {
+  from { transform: translateY(22px) scale(.97); }
+  to { transform: translateY(0) scale(1); }
+}
+
+.hero-visual {
+  animation: hero-visual-in .9s cubic-bezier(.22,.8,.3,1) .1s backwards;
+}
+
+/* ========== ২. নামের রঙিন লেখায় আলো চলে যাওয়ার মতো শিমার ========== */
+@keyframes hero-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.hero h1 span,
+.hero h1 em {
+  background-size: 200% auto;
+  background-image: linear-gradient(95deg,#3159ed 0%,#7a3fe8 25%,#e23b91 50%,#7a3fe8 75%,#3159ed 100%);
+  animation: hero-shimmer 7s linear infinite;
+}
+
+/* ========== ৩. "Open to opportunities" এর সবুজ বিন্দু স্পন্দিত হয় ========== */
+@keyframes hero-pulse {
+  0% { box-shadow: 0 0 0 0 #20b66a66; }
+  70% { box-shadow: 0 0 0 9px #20b66a00; }
+  100% { box-shadow: 0 0 0 0 #20b66a00; }
+}
+
+.availability span {
+  animation: hero-pulse 2s ease-out infinite;
+}
+
+/* ========== ৪. ব্যাকগ্রাউন্ডের রঙিন আলো ধীরে ধীরে সরে ========== */
+@keyframes hero-drift-one {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(70px,50px) scale(1.12); }
+}
+
+@keyframes hero-drift-two {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(-60px,-45px) scale(1.1); }
+}
+
+.glow-one { animation: hero-drift-one 14s ease-in-out infinite alternate; }
+.glow-two { animation: hero-drift-two 16s ease-in-out infinite alternate; }
+
+/* ========== ৫. ছবির পেছনে ঘুরতে থাকা ডটেড রিং ও ছোট গ্রহ ========== */
+.portrait-frame {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stamp {
+  z-index: 3;
+}
+
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(440px, 108%);
+  aspect-ratio: 1;
+  margin: calc(min(440px, 108%) / -2) 0 0 calc(min(440px, 108%) / -2);
+  border-radius: 50%;
+  border: 1.5px dashed #b8b0f7;
+  pointer-events: none;
+  animation: hero-spin 38s linear infinite;
+}
+
+/* রিংয়ের উপর বসা দুটি ছোট গোল বিন্দু */
+.hero-orbit span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#2865ef,#9a5ef5);
+  box-shadow: 0 6px 16px #6944f44d;
+}
+
+.hero-orbit span:first-child {
+  top: 8%;
+  left: 14%;
+}
+
+.hero-orbit span:last-child {
+  bottom: 10%;
+  right: 12%;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg,#e23b91,#ff8aa8);
+  box-shadow: 0 6px 16px #e23b9140;
+}
+
+/* ========== ৬. ছবির চারপাশে ভেসে বেড়ানো স্কিল ট্যাগ ========== */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-11px) rotate(-1.2deg); }
+}
+
+.hero-chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background: #ffffffee;
+  border: 1px solid #e7eaf5;
+  box-shadow: 0 14px 32px #24345b1f;
+  color: #2c3a57;
+  font: 700 12px Manrope, sans-serif;
+  white-space: nowrap;
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+.hero-chip i {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.chip-a { left: -4%; top: 15%; animation-duration: 6s; }
+.chip-b { right: -3%; top: 42%; animation-duration: 7s; animation-delay: -2s; }
+.chip-c { left: 1%; bottom: 13%; animation-duration: 6.5s; animation-delay: -3.5s; }
+.chip-d { right: 4%; bottom: 2%; animation-duration: 5.5s; animation-delay: -1s; }
+
+.chip-a i { background: linear-gradient(135deg,#2563eb,#4f9bff); }
+.chip-b i { background: linear-gradient(135deg,#12a05a,#3ed48a); }
+.chip-c i { background: linear-gradient(135deg,#7c3aed,#c06bf5); }
+.chip-d i { background: linear-gradient(135deg,#ea6a14,#ffa24a); }
+
+/* ট্যাবলেট */
+@media (max-width: 900px) {
+  .hero-chip {
+    font-size: 11px;
+    padding: 7px 12px 7px 7px;
+  }
+
+  .hero-chip i {
+    width: 23px;
+    height: 23px;
+  }
+
+  .chip-a { left: -8%; }
+  .chip-b { right: -6%; }
+}
+
+/* মোবাইল */
+@media (max-width: 640px) {
+  .hero-orbit {
+    width: min(300px, 96%);
+    margin: calc(min(300px, 96%) / -2) 0 0 calc(min(300px, 96%) / -2);
+  }
+
+  .hero-chip {
+    font-size: 10px;
+    padding: 5px 10px 5px 5px;
+    gap: 6px;
+    border-radius: 11px;
+  }
+
+  .hero-chip i {
+    width: 20px;
+    height: 20px;
+    border-radius: 7px;
+  }
+
+  .hero-chip i svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .chip-a { left: 0; top: 12%; }
+  .chip-b { right: 0; top: 40%; }
+  .chip-c { left: 2%; bottom: 8%; }
+  .chip-d { display: none; }
+}
+
+/* ========== ৭. যারা "reduce motion" চালু রেখেছেন তাদের জন্য সব বন্ধ ========== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .hero-visual,
+  .hero h1 span,
+  .hero h1 em,
+  .availability span,
+  .glow-one,
+  .glow-two,
+  .hero-orbit,
+  .hero-chip {
+    animation: none !important;
+  }
+}
