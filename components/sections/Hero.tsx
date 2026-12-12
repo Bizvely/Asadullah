@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Cloud, Code2, Database, Download, Mail, MapPin, MessageCircle, Search, Sparkles } from "lucide-react";
+import { ArrowDown, Code2, Database, Download, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { profile, whatsappLink } from "../../data/profile";
 
 export default function Hero() {
@@ -28,12 +28,10 @@ export default function Hero() {
           <div className="hero-orbit" aria-hidden="true"><span/><span/></div>
           <div className="portrait-frame"><Image src="/hero-headshot.webp" alt="Md Asadullah, full-stack web developer" width={1200} height={1400} priority className="portrait"/></div>
           <div className="hero-stamp">BUILD<br/>· SHIP ·<br/>IMPROVE</div>
-          {/* ভেসে বেড়ানো স্কিল ট্যাগ (শুধু ডিজাইনের জন্য, স্ক্রিন রিডার এড়িয়ে যাবে) */}
+          {/* ছবির বাইরের দিকে ভাসমান ২টি ট্যাগ (শুধু বড় স্ক্রিনে; ছবি যেন ঢাকা না পড়ে) */}
           <div className="hero-chips" aria-hidden="true">
-            <span className="hero-chip chip-a"><i><Code2 size={14}/></i>React &amp; TypeScript</span>
+            <span className="hero-chip chip-a"><i><Code2 size={14}/></i>React</span>
             <span className="hero-chip chip-b"><i><Database size={14}/></i>Supabase</span>
-            <span className="hero-chip chip-c"><i><Search size={14}/></i>SEO · AEO · GEO</span>
-            <span className="hero-chip chip-d"><i><Cloud size={14}/></i>Cloudflare</span>
           </div>
         </div>
       </div>
