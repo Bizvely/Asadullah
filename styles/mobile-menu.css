@@ -1,0 +1,146 @@
+/* ফোনের hamburger মেনু (components/MobileMenu.tsx এর স্টাইল) */
+
+/* বড় স্ক্রিনে পুরোপুরি লুকানো */
+.mobile-menu-root {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mobile-menu-root {
+    display: block;
+  }
+
+  /* "Let's talk" বাটন ডানে সরে hamburger-এর পাশে বসে */
+  .nav-cta {
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  /* তিন দাগের বাটন */
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid #dfe5f1;
+    background: #fff;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+
+  .menu-toggle:active,
+  .menu-toggle.is-open {
+    background: #f0eeff;
+    border-color: #cfc6fb;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #34405a;
+    transition: transform .3s cubic-bezier(.22,.8,.3,1), opacity .2s ease, background-color .25s ease;
+  }
+
+  /* খুললে তিন দাগ ✕ হয়ে যায় */
+  .menu-toggle.is-open span {
+    background: #4338ca;
+  }
+
+  .menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* হেডারের নিচে নেমে আসা মেনু প্যানেল */
+  .mobile-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 17px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf5;
+    box-shadow: 0 26px 44px #24345b24;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity .25s ease, transform .3s cubic-bezier(.22,.8,.3,1), visibility 0s linear .3s;
+  }
+
+  .mobile-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .mobile-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 14px;
+    border-radius: 12px;
+    font: 700 16px "DM Sans", sans-serif;
+    color: #26334d;
+    transition: background-color .2s ease, color .2s ease;
+  }
+
+  .mobile-item svg {
+    color: #9aa3ba;
+    transition: transform .2s ease, color .2s ease;
+  }
+
+  .mobile-item:hover,
+  .mobile-item:active {
+    background: #f0eeff;
+    color: #4338ca;
+  }
+
+  .mobile-item:hover svg,
+  .mobile-item:active svg {
+    color: #4338ca;
+    transform: translateX(3px);
+  }
+
+  .mobile-cta {
+    margin-top: 10px;
+    min-height: 50px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(100deg,#2563eb,#6746f5);
+    color: #fff;
+    font: 700 15px "DM Sans", sans-serif;
+    box-shadow: 0 10px 24px #4f46e52e;
+  }
+}
+
+/* খুব ছোট ফোনে (৩৬০px বা কম) হেডারের "Let's talk" লুকানো, কারণ মেনুর ভেতরেই আছে */
+@media (max-width: 360px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-root {
+    margin-left: auto;
+  }
+}
