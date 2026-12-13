@@ -1,0 +1,18 @@
+/* scroll করলে সেকশনের কার্ড নিচ থেকে ভেসে ওঠার effect
+   (components/RevealOnScroll.tsx এই ক্লাসগুলো বসায় ও শেষে সরিয়ে দেয়) */
+
+/* ভেসে ওঠার আগের অবস্থা: স্বচ্ছ ও একটু নিচে */
+.reveal.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity .7s ease var(--reveal-delay, 0ms),
+    transform .85s cubic-bezier(.22,.8,.3,1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+/* স্ক্রিনে এলে */
+.reveal.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
