@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import CursorRipples from "../components/CursorRipples";
+import RevealOnScroll from "../components/RevealOnScroll";
 // সেকশন অনুযায়ী CSS: এই ক্রমটা বদলাবেন না (আগের CSS-এর ক্রমই রাখা হয়েছে)
 import "../styles/header.css";
 import "../styles/hero.css";
@@ -18,6 +19,7 @@ import "../styles/form-fields.css";
 import "../styles/footer.css";
 // হোভার ও মোশন এফেক্ট: সবার শেষে থাকতে হবে
 import "../styles/effects.css";
+import "../styles/scroll-reveal.css";
 
 const title = "Md Asadullah | Full-Stack Web Developer";
 
@@ -71,6 +73,8 @@ export default function RootLayout({
         {children}
         {/* নীল পানির ফোঁটার ঢেউ: মাউস নাড়ালে, ক্লিক বা টাচ করলে (সর্বোচ্চ ৪টা ঢেউ) */}
         <CursorRipples />
+        {/* scroll করলে কার্ডগুলো ধীরে ধীরে ভেসে ওঠার effect */}
+        <RevealOnScroll />
       </body>
     </html>
   );
