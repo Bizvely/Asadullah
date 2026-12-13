@@ -5,6 +5,7 @@ import CursorRipples from "../components/CursorRipples";
 import RevealOnScroll from "../components/RevealOnScroll";
 // সেকশন অনুযায়ী CSS: এই ক্রমটা বদলাবেন না (আগের CSS-এর ক্রমই রাখা হয়েছে)
 import "../styles/header.css";
+import "../styles/mobile-menu.css";
 import "../styles/hero.css";
 import "../styles/hero-animation.css";
 import "../styles/proof-strip.css";
